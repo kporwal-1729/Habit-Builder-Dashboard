@@ -1,0 +1,201 @@
+/* 
+ * HabitItem Component Styles
+ * Individual habit display with interactive states
+ */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: 
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.item:hover {
+  background: var(--color-bg-elevated);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Completed State */
+.item.completed {
+  background: rgba(124, 185, 124, 0.08);
+  border-color: rgba(124, 185, 124, 0.2);
+}
+
+.item.completed:hover {
+  background: rgba(124, 185, 124, 0.12);
+}
+
+/* Deleting Animation */
+.item.deleting {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* Toggle Button / Checkbox */
+.toggleButton {
+  flex-shrink: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.toggleButton:hover .checkbox {
+  border-color: var(--color-accent-primary);
+  transform: scale(1.1);
+}
+
+.toggleButton:focus-visible .checkbox {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.item.completed .checkbox {
+  background: var(--color-accent-success);
+  border-color: var(--color-accent-success);
+}
+
+.checkIcon {
+  color: var(--color-bg-primary);
+  animation: checkmark 200ms ease-out;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+  word-break: break-word;
+}
+
+.item.completed .title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-accent-success);
+}
+
+.date {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Actions */
+.actions {
+  flex-shrink: 0;
+}
+
+.deleteButton {
+  padding: var(--space-sm);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: 
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deleteButton:hover {
+  color: var(--color-accent-danger);
+  background: rgba(212, 92, 92, 0.1);
+  transform: scale(1.1);
+}
+
+.deleteButton:focus-visible {
+  outline: 2px solid var(--color-accent-danger);
+  outline-offset: 2px;
+}
+
+/* Delete Confirmation */
+.confirmDelete {
+  display: flex;
+  gap: var(--space-xs);
+  animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.confirmButton {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent-danger);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: 
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.confirmButton:hover {
+  background: #c44;
+  transform: scale(1.05);
+}
+
+.cancelButton {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: 
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.cancelButton:hover {
+  background: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .item {
+    padding: var(--space-md);
+  }
+  
+  .confirmDelete {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  
+  .confirmButton,
+  .cancelButton {
+    padding: var(--space-xs);
+    font-size: 0.75rem;
+  }
+}
+
