@@ -6,6 +6,11 @@ A modern, responsive React application for creating, tracking, and maintaining d
 ![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?logo=vite)
 ![CSS Modules](https://img.shields.io/badge/CSS-Modules-1572B6?logo=css3)
 
+<p align="center">
+  <img src="pics/demo.png" height="700" />
+</p>
+
+
 ## Features
 
 - **Create Habits** - Add new daily habits with form validation
@@ -26,12 +31,6 @@ A modern, responsive React application for creating, tracking, and maintaining d
 - **Vite** - Fast development and build tool
 - **localStorage** - Client-side data persistence
 
-### Constraints Met
-
-- ✅ No external UI libraries (no MUI, Bootstrap, etc.)
-- ✅ No state management libraries (Redux, Zustand, etc.)
-- ✅ No backend required (frontend-only)
-- ✅ Responsive design using Flexbox
 
 ## Project Structure
 
@@ -188,18 +187,6 @@ npm run preview
 - Color contrast compliance
 - Screen reader friendly
 
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## License
-
-MIT License - feel free to use this project for learning or as a portfolio piece.
-
----
 
 Built with ❤️ as a demonstration of React fundamentals and modern frontend practices.
 
