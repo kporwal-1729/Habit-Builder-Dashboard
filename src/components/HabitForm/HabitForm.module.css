@@ -1,0 +1,155 @@
+/* 
+ * HabitForm Component Styles
+ * Clean, accessible form with visual feedback
+ */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+.input {
+  flex: 1;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  transition: 
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 3px rgba(232, 164, 73, 0.15);
+  background: var(--color-bg-elevated);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+.inputError {
+  border-color: var(--color-accent-danger);
+}
+
+.inputError:focus {
+  border-color: var(--color-accent-danger);
+  box-shadow: 0 0 0 3px rgba(212, 92, 92, 0.15);
+}
+
+/* Submit Button */
+.submitButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: var(--color-bg-primary);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: 
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(232, 164, 73, 0.35);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.submitButton.submitting {
+  animation: pulse 200ms ease;
+}
+
+.buttonIcon {
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.buttonText {
+  display: inline;
+}
+
+/* Error Message */
+.error {
+  color: var(--color-accent-danger);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.error::before {
+  content: '⚠';
+  font-size: 0.9rem;
+}
+
+/* Character Count */
+.charCount {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.charWarning {
+  color: var(--color-accent-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .inputWrapper {
+    flex-direction: column;
+  }
+  
+  .submitButton {
+    justify-content: center;
+    padding: var(--space-md);
+  }
+  
+  .buttonText {
+    display: inline;
+  }
+}
+
